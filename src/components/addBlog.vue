@@ -55,8 +55,12 @@ export default {
   },
   methods: {
     post: function(){
-        this.$http.post('https://fb-test-app-1.firebaseio.com/posts.json', this.blog).then(function(data){
-            console.log(data);
+        fetch('https://fb-test-app-1.firebaseio.com/posts.json', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(this.blog)
+        }).then((response) => {
+            if (!response.ok) throw new Error('Failed to create post');
             this.submitted = true;
         });
     }

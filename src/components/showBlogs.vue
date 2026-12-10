@@ -2,9 +2,9 @@
     <div id="show-blogs">
         <h1>All Blog Articles</h1>
         <input id="search" type="text" v-model="search" placeholder="search blogs" />
-        <div v-for="blog in filteredBlogs" class="single-blog">
-            <router-link v-bind:to="'/blog/' + blog.id"><h2 v-rainbow>{{ blog.title | toUppercase }}</h2></router-link>
-            <article>{{ blog.content | snippet }}</article>
+        <div v-for="blog in filteredBlogs" :key="blog.id" class="single-blog">
+            <router-link v-bind:to="'/blog/' + blog.id"><h2 v-rainbow>{{ toUppercase(blog.title) }}</h2></router-link>
+            <article>{{ snippet(blog.content) }}</article>
         </div>
     </div>
 </template>
@@ -20,9 +20,10 @@ export default {
         }
     },
     created(){
-        this.$http.get('https://fb-test-app-1.firebaseio.com/posts.json').then(function(data){
-            return data.json();
-        }).then(function(data){
+        fetch('https://fb-test-app-1.firebaseio.com/posts.json').then(function(response){
+            if (!response.ok) throw new Error('Failed to load posts');
+            return response.json();
+        }).then((data) => {
             var blogsArray = [];
             for (let key in data){
                 data[key].id = key;
@@ -31,10 +32,7 @@ export default {
             this.blogs = blogsArray;
         });
     },
-    computed: {
-        
-    },
-    filters: {
+    methods: {
         toUppercase(value){
             return value.toUpperCase();
         },
@@ -44,7 +42,7 @@ export default {
     },
     directives: {
         'rainbow': {
-            bind(el, binding, vnode){
+            mounted(el){
                 el.style.color = "#" + Math.random().toString().slice(2,8);
             }
         }

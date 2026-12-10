@@ -2,8 +2,8 @@
     <div id="show-blogs">
         <h1>List Blog Titles</h1>
         <input id="search" type="text" v-model="search" placeholder="search blogs" />
-        <div v-for="blog in filteredBlogs" class="single-blog">
-            <h2 v-rainbow>{{ blog.title | toUppercase }}</h2>
+        <div v-for="blog in filteredBlogs" :key="blog.id" class="single-blog">
+            <h2 v-rainbow>{{ toUppercase(blog.title) }}</h2>
         </div>
     </div>
 </template>
@@ -19,15 +19,14 @@ export default {
         }
     },
     created(){
-        this.$http.get('http://jsonplaceholder.typicode.com/posts').then(function(data){
-            console.log(data);
-            this.blogs = data.body.slice(0,10);
+        fetch('https://jsonplaceholder.typicode.com/posts').then(response => {
+            if (!response.ok) throw new Error('Failed to load posts');
+            return response.json();
+        }).then(data => {
+            this.blogs = data.slice(0,10);
         });
     },
-    computed: {
-        
-    },
-    filters: {
+    methods: {
         toUppercase(value){
             return value.toUpperCase();
         },
@@ -37,7 +36,7 @@ export default {
     },
     directives: {
         'rainbow': {
-            bind(el, binding, vnode){
+            mounted(el){
                 el.style.color = "#" + Math.random().toString().slice(2,8);
             }
         }

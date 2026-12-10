@@ -18,9 +18,10 @@ export default {
         }
     },
     created() {
-        this.$http.get('https://fb-test-app-1.firebaseio.com/posts/' + this.id + '.json').then(function(data){
-            return data.json();
-        }).then(function(data){
+        fetch('https://fb-test-app-1.firebaseio.com/posts/' + this.id + '.json').then(function(response){
+            if (!response.ok) throw new Error('Failed to load post');
+            return response.json();
+        }).then((data) => {
             this.blog = data;
         });
     }

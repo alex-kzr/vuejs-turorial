@@ -1,18 +1,7 @@
-# vuejs-tutorial
+# Vue.js blog tutorial
 
-> A Vue.js project
+Requires Node.js 20.19+ or 22.12+ (Node 24 recommended).
 
-## Build Setup
+Run `npm install` and `npm run dev` to start the Vite development server at http://localhost:8080. Use `npm test` to run the tests and `npm run build` to build the production site in `dist`.
 
-``` bash
-# install dependencies
-npm install
-
-# serve with hot reload at localhost:8080
-npm run dev
-
-# build for production with minification
-npm run build
-```
-
-For detailed explanation on how things work, consult the [docs for vue-loader](http://vuejs.github.io/vue-loader).
+The application uses the configured Firebase endpoints for its blog data.
